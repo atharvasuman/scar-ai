@@ -160,7 +160,7 @@ Scar AI expands this academic foundation into a browser-based AI assistant.
 **Atharva Kumar Suman**
 
 GitHub: [@atharvasuman](https://github.com/atharvasuman)
-LinkedIN: [@atharvasuman](https://www.linkedin.com/in/atharva-kumar-suman-a5b599213/)
+LinkedIn: [@atharvasuman](https://www.linkedin.com/in/atharva-kumar-suman-a5b599213/)
 
 ---
 
