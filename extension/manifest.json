@@ -1,0 +1,27 @@
+
+{
+  "manifest_version": 3,
+  "name": "Scar AI",
+  "version": "1.1.1",
+  "description": "Your intelligent AI companion for PDFs, webpages and forms.",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "scripting",
+    "sidePanel"
+  ],
+  "host_permissions": [
+  "http://localhost:5000/*",
+  "http://*/*",
+  "https://*/*"
+],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "action": {
+    "default_title": "Open Scar AI"
+  }
+}

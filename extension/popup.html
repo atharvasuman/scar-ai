@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scar AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo"><span>S</span></div>
+        <div class="brand-copy">
+          <h1>Scar AI</h1>
+          <p>Your intelligent AI companion</p>
+        </div>
+      </div>
+      <span class="status"><span class="status-dot"></span> Online</span>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-mode="pdf">PDF Mode</button>
+      <button class="tab" data-mode="screen">Screen Mode</button>
+    </nav>
+
+    <section id="pdfPanel" class="panel">
+      <div class="section-heading">
+        <span class="eyebrow">DOCUMENT INTELLIGENCE</span>
+        <h2>Chat with your PDF</h2>
+        <p class="description">Your documents, understood in seconds.</p>
+      </div>
+
+      <label class="upload-box" for="pdfFile">
+        <span class="upload-icon">↑</span>
+        <strong>Choose a PDF document</strong>
+        <small id="fileName">PDF files up to 10 MB</small>
+      </label>
+      <input type="file" id="pdfFile" accept=".pdf,application/pdf" hidden>
+
+      <button id="uploadBtn" class="primary">Upload PDF <span>→</span></button>
+      <p id="uploadStatus" class="message"></p>
+
+      <div class="divider"><span>ASK YOUR DOCUMENT</span></div>
+
+      <label for="pdfQuestion">Your question</label>
+      <textarea id="pdfQuestion" placeholder="What is this document about?"></textarea>
+      <button id="askPdfBtn" class="primary">Ask Scar AI <span>→</span></button>
+      <div id="pdfAnswer" class="answer">Your answers will appear here.</div>
+    </section>
+
+    <section id="screenPanel" class="panel hidden">
+      <div class="section-heading">
+        <span class="eyebrow">WEB INTELLIGENCE</span>
+        <h2>Understand your screen</h2>
+        <p class="description">Your AI companion, right beside your browser.</p>
+      </div>
+
+      <div class="screen-card">
+        <div class="screen-icon">◎</div>
+        <div>
+          <strong>Current webpage</strong>
+          <small>Read page content and discover form fields.</small>
+        </div>
+        <span class="live-indicator"></span>
+      </div>
+
+      <button id="analyzeBtn" class="primary">
+        Read Current Page <span>→</span>
+      </button>
+      <p id="screenStatus" class="message"></p>
+
+      <div class="divider"><span>PAGE ASSISTANT</span></div>
+
+      <label for="screenQuestion">Ask anything about this page</label>
+      <textarea id="screenQuestion" placeholder="Summarize this page, explain a topic, find key information..."></textarea>
+      <button id="askScreenBtn" class="primary">Ask Scar AI <span>→</span></button>
+
+      <div id="screenAnswer" class="answer">
+        <span class="answer-placeholder">Read a webpage to start asking questions.</span>
+      </div>
+
+      <div class="divider"><span>APPLICATION ASSISTANT</span></div>
+
+      <div class="section-heading compact">
+        <h2>Form Assistant</h2>
+        <p class="description">Understand forms and prepare answers with AI.</p>
+      </div>
+
+      <button id="formsBtn" class="secondary">Detect Form Fields</button>
+      <button id="suggestBtn" class="primary">Generate AI Answers <span>✦</span></button>
+
+      <div id="suggestionsOutput" class="suggestions-output"></div>
+      <div id="formAnswer" class="answer hidden"></div>
+    </section>
+
+    <footer>
+      <span class="footer-mark">S</span>
+      <span>POWERED BY GEMINI</span>
+      <span class="footer-separator">·</span>
+      <span>SCAR AI</span>
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
