@@ -25,6 +25,7 @@
       <button class="tab" data-mode="screen">Screen Mode</button>
     </nav>
 
+    <!-- PDF MODE -->
     <section id="pdfPanel" class="panel">
       <div class="section-heading">
         <span class="eyebrow">DOCUMENT INTELLIGENCE</span>
@@ -50,6 +51,7 @@
       <div id="pdfAnswer" class="answer">Your answers will appear here.</div>
     </section>
 
+    <!-- SCREEN MODE -->
     <section id="screenPanel" class="panel hidden">
       <div class="section-heading">
         <span class="eyebrow">WEB INTELLIGENCE</span>
@@ -85,11 +87,36 @@
 
       <div class="section-heading compact">
         <h2>Form Assistant</h2>
-        <p class="description">Understand forms and prepare answers with AI.</p>
+        <p class="description">Complete forms using information from your documents.</p>
       </div>
 
-      <button id="formsBtn" class="secondary">Detect Form Fields</button>
-      <button id="suggestBtn" class="primary">Generate AI Answers <span>✦</span></button>
+      <button id="formsBtn" class="secondary">
+  Detect Form Fields
+</button>
+
+      <!-- PROFILE DOCUMENT UPLOAD -->
+      <div class="suggestion-actions">
+  <button id="suggestBtn" class="primary">
+    Generate AI Answers <span>✦</span>
+  </button>
+
+  <label
+    for="formProfileFile"
+    class="upload-icon-btn"
+    title="Upload a PDF, DOCX, TXT or Excel profile. Scar AI will use that document only."
+  >
+    <span>↑</span>
+  </label>
+
+  <input
+    type="file"
+    id="formProfileFile"
+    accept=".pdf,.docx,.txt,.xlsx,.xls"
+    hidden
+  >
+</div>
+
+<p id="formProfileStatus" class="message"></p>
 
       <div id="suggestionsOutput" class="suggestions-output"></div>
       <div id="formAnswer" class="answer hidden"></div>
@@ -97,7 +124,7 @@
 
     <footer>
       <span class="footer-mark">S</span>
-      <span>POWERED BY GEMINI</span>
+      <span>Made with ❤️ by Atharva</span>
       <span class="footer-separator">·</span>
       <span>SCAR AI</span>
     </footer>

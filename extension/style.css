@@ -567,3 +567,44 @@ margin: 5px 0 12px;
   border-color: #80b991;
   box-shadow: 0 0 0 3px rgba(111, 177, 129, 0.12);
 }
+
+/* Form Assistant action bar */
+.suggestion-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.suggestion-actions #suggestBtn {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 52px;
+  margin: 0;
+  border-radius: 12px;
+}
+
+.suggestion-actions .upload-icon-btn {
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d5e5da;
+  border-radius: 12px;
+  background: #edf6ef;
+  color: #23754e;
+  font-size: 23px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.suggestion-actions .upload-icon-btn:hover {
+  background: #dceee1;
+  border-color: #23754e;
+}

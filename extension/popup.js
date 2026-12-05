@@ -6,6 +6,42 @@ const $ = (id) => document.getElementById(id);
 let selectedFile = null;
 let currentPageContext = null;
 
+let uploadedFormProfile = false;
+
+// Upload a profile document for Form Assistant
+$("formProfileFile").addEventListener("change", async (event) => {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  const status = $("formProfileStatus");
+  const formData = new FormData();
+
+  formData.append("document", file);
+
+  uploadedFormProfile = false;
+  status.textContent = `Uploading ${file.name}...`;
+
+  try {
+    const response = await fetch(`${API}/forms/upload-profile`, {
+      method: "POST",
+      body: formData
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Document upload failed.");
+    }
+
+    uploadedFormProfile = true;
+    status.textContent = `Profile loaded: ${data.filename}`;
+
+  } catch (error) {
+    status.textContent = error.message;
+  }
+});
+
 // ==========================================
 // MARKDOWN RENDERER
 // ==========================================
@@ -513,10 +549,17 @@ $("suggestBtn").addEventListener("click", async () => {
     const response = await fetch(`${API}/suggest`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+      body: JSON.stringify(
+  uploadedFormProfile
+    ? {
+        fields: page.fields,
+        useUploadedProfile: true
+      }
+    : {
         fields: page.fields,
         profile
-      })
+      }
+)
     });
 
     const data = await response.json();
